@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Plain console tests of the formulas; exit 1 on a failure. Run with dotnet run. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../VehicleHandling/HandlingMath.cs" Link="HandlingMath.cs" />
+    <Compile Include="../VehicleHandling/CameraHeading.cs" Link="CameraHeading.cs" />
+    <Compile Include="../VehicleHandling/HandEdits.cs" Link="HandEdits.cs" />
+    <Compile Include="../VehicleHandling/Tuning.cs" Link="Tuning.cs" />
+    <Compile Include="../VehicleHandling/NarrowMath.cs" Link="NarrowMath.cs" />
+    <Compile Include="../VehicleHandling/FlightMath.cs" Link="FlightMath.cs" />
+    <Compile Include="../VehicleHandling/FlightSteer.cs" Link="FlightSteer.cs" />
+    <Compile Include="../VehicleHandling/AircraftCamera.cs" Link="AircraftCamera.cs" />
+    <Compile Include="../VehicleHandling/CraftRule.cs" Link="CraftRule.cs" />
+    <Compile Include="../VehicleHandling/HintText.cs" Link="HintText.cs" />
+    <None Include="data/flight-crafts.json" Link="flight-crafts.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="data/bikes2-golden.json" Link="bikes2-golden.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="data/golden-handling.json" Link="golden-handling.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

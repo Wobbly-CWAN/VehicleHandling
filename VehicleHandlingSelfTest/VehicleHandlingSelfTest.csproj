@@ -1,0 +1,22 @@
+<Project Sdk="WobblyCWAN.Sdk/0.2.0">
+  <!-- In-game test for Vehicle Handling. Never released: CwanPack runs only on VehicleHandling.csproj.
+       Build it with -p:KitDir=<the test kit's bin/Release folder> (ModdingToolkit/src/ModdingToolkit.Testing). -->
+  <PropertyGroup>
+    <AssemblyName>VehicleHandlingSelfTest</AssemblyName>
+    <Version>0.0.1</Version>
+    <BepInExPluginGuid>cwan.vehiclehandlingselftest</BepInExPluginGuid>
+    <Editions>Steam</Editions>
+    <ToolkitVersion>0.4.8</ToolkitVersion>
+    <KitDll Condition="'$(KitDir)' != ''">$(KitDir)/net472/ModdingToolkit.Testing.dll</KitDll>
+  </PropertyGroup>
+
+  <Target Name="NeedKit" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(KitDir)' == '' Or !Exists('$(KitDll)')" Text="Pass -p:KitDir=&lt;ModdingToolkit/src/ModdingToolkit.Testing/bin/Release&gt;, built in Release." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="ModdingToolkit.Testing" HintPath="$(KitDll)" Private="false" />
+    <ProjectReference Include="../VehicleHandling/VehicleHandling.csproj" Private="false" />
+    <GameReference Include="Game;Utils;HawkNetworking" />
+  </ItemGroup>
+</Project>

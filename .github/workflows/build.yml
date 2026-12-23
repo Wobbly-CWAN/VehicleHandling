@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    # Image and text changes don't need a build. Tag pushes ignore these filters, so releases still build.
+    paths-ignore: ['icon.*', 'screenshots/**', '*.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['icon.*', 'screenshots/**', '*.md']
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet run --project VehicleHandling.Tests -c Release
+
+  build:
+    needs: test
+    uses: Wobbly-CWAN/.github/.github/workflows/mod-build.yml@main
+    with:
+      project: VehicleHandling/VehicleHandling.csproj
+      mod-id: VehicleHandling

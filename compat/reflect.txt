@@ -1,0 +1,32 @@
+# Private game members reached with AccessTools.FieldRefAccess (CarSession.cs). Format: assembly|type|kind|name|params
+Game|PlayerVehicleRoadMovement|field|maxAngle|
+Game|PlayerVehicleRoadMovement|field|brakeTorque|
+Game|PlayerVehicleRoadMovement|field|downForce|
+Game|PlayerVehicleRoadMovement|field|wheelStiffness|
+Game|PlayerVehicleRoadMovement|field|defaultTopSpeedMph|
+Game|PlayerVehicleRoadMovement|field|maxTorque|
+Game|PlayerVehicleRoadMovement|field|topSpeedMph|
+Game|PlayerVehicleRoadMovement|field|damageSpeedMul|
+Game|Scooter|field|force|
+
+# VehicleCamera.cs
+Game|CameraFocusVehicle|field|rotationEulers|
+Game|CameraFocusVehicle|field|bCameraLockSystem|
+Game|CameraFocusVehicle|field|timeSinceMoved|
+Game|CameraFocusVehicle|field|timeSinceMouseDeltaMoved|
+
+# Craft.cs, AircraftView.cs, AircraftInput.cs
+Game|PlayerPlaneMovement|field|currentSpeed|
+Game|PlayerPlaneMovement|field|liftSpeed|
+Game|PlayerPlaneMovement|field|forwardMaxSpeed|
+Game|PlayerPlaneMovement|field|accerationSpeed|
+Game|PlayerPlaneMovement|field|rotationSpeed|
+Game|PlayerPlaneMovement|field|groundedRadius|
+Game|PlayerPlaneMovement|field|groundedOverrideTransform|
+Game|PlayerPlaneMovement|field|layerMask|
+Game|PlayerPlaneJet|field|gearDownForwardMaxSpeed|
+Game|PlayerPlaneJet|field|gearUpForwardMaxSpeed|
+Game|PlayerHelicopterMovement|field|speed|
+Game|PlayerHelicopterMovement|field|sideSpeed|
+Game|PlayerHelicopterMovement|field|rotationTargetFrequency|
+Game|PlayerHelicopterMovement|field|rotationSpeed|
