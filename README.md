@@ -76,7 +76,7 @@ Not everyone needs the mod. The host's game moves the vehicles, and each player'
 | Only you, as a guest | The game's own | Yours |
 | Both | Changed, with the host's settings | For each player who has it |
 
-This is how it's built. It hasn't been tested with two PCs yet, so please [report](https://github.com/Wobbly-CWAN/VehicleHandling/issues) anything odd.
+Tested online with two PCs. When the host's PC is struggling, vehicles can jerk on the other players' screens; the normal game does that too. Please [report](https://github.com/Wobbly-CWAN/VehicleHandling/issues) anything odd.
 
 ## Limits
 
@@ -86,7 +86,7 @@ This is how it's built. It hasn't been tested with two PCs yet, so please [repor
 - The motorbike and the rocket bike can touch the ground with their underside in hard turns.
 - A vehicle towing a trailer drives as in the normal game until you unhook it.
 - Left alone: cars driven by the game, tanks, trailers, vehicles with a top speed of 35 mph or less, space vehicles, UFOs, drones, balloons, and aircraft from other mods.
-- Not tested yet: online play, split-screen and air races. Gamepads have had little testing.
+- Not tested yet: split-screen and air races. Gamepads have had little testing.
 - If a game update changes something the mod needs, that part switches off, says so in the BepInEx log, and the game's own handling is back.
 
 ## Removing the mod

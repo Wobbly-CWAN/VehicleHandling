@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- When a tornado from the Disasters mod throws your plane or helicopter, the view no longer spins with it.
+
 ## 1.0.0
 
 - First release, for game 1.2 on Steam.

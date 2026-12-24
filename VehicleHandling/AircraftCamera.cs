@@ -15,8 +15,19 @@ namespace VehicleHandling
         private readonly CameraHeading _heading = new CameraHeading();
         private float _follow, _path, _lookYaw, _lookPitch, _sinceLook, _yaw, _pitch;
         private bool _running;
+        private const float Settle = 1.5f, SettleLag = 1.2f;           // s after Take in which the heading comes round slowly, and its smooth time at the start
+        private float _settle;
 
-        public void Reset() { _running = false; _heading.Reset(); }
+        public void Reset() { _running = false; _settle = 0f; _heading.Reset(); }
+
+        /// <summary>The view stood still while something else turned the craft: go on from the view as it is.</summary>
+        public void Take(float yaw, float pitch, bool plane)
+        {
+            _running = true; _heading.Reset();
+            _follow = _yaw = yaw; _path = _lookYaw = 0f;
+            _pitch = pitch; _lookPitch = pitch - (plane ? PlaneRest : HelicopterRest);
+            _sinceLook = 0f; _settle = Settle;
+        }
 
         /// <summary>One frame. yaw and pitch: the game's camera angles, with the player's look of last frame in them; replaced by this frame's.</summary>
         /// <param name="craftYaw">Where the craft points.</param>
@@ -41,6 +52,7 @@ namespace VehicleHandling
             if (dt > 0f)
             {
                 _sinceLook = looking ? 0f : _sinceLook + dt;
+                if (_settle > 0f) { smoothTime = Math.Max(smoothTime, SettleLag * _settle / Settle); _settle -= dt; }
                 _follow = smoothTime <= 0.01f ? craftYaw : _heading.Step(_follow, craftYaw, smoothTime, dt);
                 float path = plane ? -NoseShare * Flight.Clamp(climbAngle, -40f, 40f) : 0f;
                 _path += (path - _path) * (1f - (float)Math.Exp(-dt / Math.Max(0.1f, smoothTime)));

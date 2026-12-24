@@ -318,6 +318,7 @@ Check(Math.Abs(NarrowMath.TiltEase(14f, 1f) - .2f) < 1e-5f && Math.Abs(NarrowMat
 
 BikeSwingTests.Run((ok, what) => Check(ok, what));
 FlightTests.Run((ok, what) => Check(ok, what));
+CameraHeldTests.Run((ok, what) => Check(ok, what));
 HintTextTests.Run((ok, what) => Check(ok, what));
 CraftRuleTests.Run((ok, what) => Check(ok, what), System.IO.Path.Combine(AppContext.BaseDirectory, "flight-crafts.json"));
 
