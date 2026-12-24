@@ -1,6 +1,6 @@
 <Project Sdk="WobblyCWAN.Sdk/0.2.0">
-  <!-- Built with WobblyCWAN.Sdk; see its README for the settings. Steam only for now: the PC Game Pass build needs its own
-       access to the game's private fields. Those go through AccessTools.FieldRefAccess and are listed in compat/reflect.txt. -->
+  <!-- Built with WobblyCWAN.Sdk for Steam (net472) and PC Game Pass (net6.0); see its README for the settings. What differs between the two is in
+       Mono/ and Il2Cpp/. The game's private fields go through GameFields and are listed in compat/reflect.txt. -->
   <PropertyGroup>
     <!-- The DLL file name must equal the assembly name (BepInEx Chainloader constraint). -->
     <AssemblyName>VehicleHandling</AssemblyName>
@@ -9,7 +9,8 @@
     <Version>1.1.0</Version>
     <BepInExPluginGuid>cwan.vehiclehandling</BepInExPluginGuid>
     <BepInExPluginName>Vehicle Handling</BepInExPluginName>
-    <Editions>Steam</Editions>
+    <!-- Il2Cpp/Edition.Il2Cpp.cs reads the game's fields in place. -->
+    <AllowUnsafeBlocks Condition="'$(TargetFramework)' == 'net6.0'">true</AllowUnsafeBlocks>
     <GameIgnoresAccessChecks>false</GameIgnoresAccessChecks>
     <!-- The oldest toolkit the mod needs: the package it builds against, MyPluginInfo.TOOLKIT_MIN and the netkan's min_version. -->
     <ToolkitVersion>0.6.0</ToolkitVersion>

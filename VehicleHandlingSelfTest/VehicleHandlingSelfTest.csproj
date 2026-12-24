@@ -5,13 +5,13 @@
     <AssemblyName>VehicleHandlingSelfTest</AssemblyName>
     <Version>0.0.1</Version>
     <BepInExPluginGuid>cwan.vehiclehandlingselftest</BepInExPluginGuid>
-    <Editions>Steam</Editions>
     <ToolkitVersion>0.4.8</ToolkitVersion>
-    <KitDll Condition="'$(KitDir)' != ''">$(KitDir)/net472/ModdingToolkit.Testing.dll</KitDll>
+    <KitDll Condition="'$(KitDir)' != ''">$(KitDir)/$(TargetFramework)/ModdingToolkit.Testing.dll</KitDll>
   </PropertyGroup>
 
   <Target Name="NeedKit" BeforeTargets="ResolveAssemblyReferences">
-    <Error Condition="'$(KitDir)' == '' Or !Exists('$(KitDll)')" Text="Pass -p:KitDir=&lt;ModdingToolkit/src/ModdingToolkit.Testing/bin/Release&gt;, built in Release." />
+    <Error Condition="'$(KitDir)' == ''" Text="Pass -p:KitDir=&lt;ModdingToolkit/src/ModdingToolkit.Testing/bin/Release&gt;." />
+    <Error Condition="'$(KitDir)' != '' And !Exists('$(KitDll)')" Text="No test kit for $(TargetFramework) at $(KitDll): build ModdingToolkit/src/ModdingToolkit.Testing in Release." />
   </Target>
 
   <ItemGroup>

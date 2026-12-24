@@ -37,11 +37,11 @@ namespace VehicleHandling
 
         public static void Install(PatchGroup g)
         {
-            _eulers = AccessTools.FieldRefAccess<CameraFocusVehicle, Vector3>("rotationEulers");
-            _lock = AccessTools.FieldRefAccess<CameraFocusVehicle, bool>("bCameraLockSystem");
-            _moved = AccessTools.FieldRefAccess<CameraFocusVehicle, float>("timeSinceMoved");
-            _looked = AccessTools.FieldRefAccess<CameraFocusVehicle, float>("timeSinceMouseDeltaMoved");
-            g.Harmony.Patch(g.Method(typeof(CameraFocusVehicle), "UpdateCamera", typeof(GameplayCamera)),
+            _eulers = GameFields.Ref<CameraFocusVehicle, Vector3>("rotationEulers");
+            _lock = GameFields.Ref<CameraFocusVehicle, bool>("bCameraLockSystem");
+            _moved = GameFields.Ref<CameraFocusVehicle, float>("timeSinceMoved");
+            _looked = GameFields.Ref<CameraFocusVehicle, float>("timeSinceMouseDeltaMoved");
+            g.Patch(g.Method(typeof(CameraFocusVehicle), "UpdateCamera", typeof(GameplayCamera)),
                 prefix: new HarmonyMethod(typeof(VehicleCamera), nameof(Before)),
                 finalizer: new HarmonyMethod(typeof(VehicleCamera), nameof(After)));
         }

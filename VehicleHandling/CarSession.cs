@@ -15,15 +15,15 @@ namespace VehicleHandling
 
         public static void FindFields()
         {
-            _maxAngle = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("maxAngle");
-            _brakeTorque = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("brakeTorque");
-            _downForce = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("downForce");
-            _wheelStiffness = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("wheelStiffness");
-            _defaultTop = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("defaultTopSpeedMph");
-            _maxTorque = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("maxTorque");
-            _topSpeedMph = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("topSpeedMph");
-            _damageSpeedMul = AccessTools.FieldRefAccess<PlayerVehicleRoadMovement, float>("damageSpeedMul");
-            _rollForce = AccessTools.FieldRefAccess<Scooter, float>("force");
+            _maxAngle = GameFields.Ref<PlayerVehicleRoadMovement, float>("maxAngle");
+            _brakeTorque = GameFields.Ref<PlayerVehicleRoadMovement, float>("brakeTorque");
+            _downForce = GameFields.Ref<PlayerVehicleRoadMovement, float>("downForce");
+            _wheelStiffness = GameFields.Ref<PlayerVehicleRoadMovement, float>("wheelStiffness");
+            _defaultTop = GameFields.Ref<PlayerVehicleRoadMovement, float>("defaultTopSpeedMph");
+            _maxTorque = GameFields.Ref<PlayerVehicleRoadMovement, float>("maxTorque");
+            _topSpeedMph = GameFields.Ref<PlayerVehicleRoadMovement, float>("topSpeedMph");
+            _damageSpeedMul = GameFields.Ref<PlayerVehicleRoadMovement, float>("damageSpeedMul");
+            _rollForce = GameFields.Ref<Scooter, float>("force");
         }
 
         public static float MaxAngle(PlayerVehicleRoadMovement move) => _maxAngle(move);

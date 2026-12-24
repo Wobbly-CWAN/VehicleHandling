@@ -67,7 +67,8 @@ namespace VehicleHandling
             if (!view) return;
             foreach (var row in view.GetComponentsInChildren<UIOptionsMenuSettingSelection>(false))
                 if (row.name == "Row: " + _label) { _row = row; break; }
-            if (_row) _row.AddOnChangedDelegate(i => _picked = i);      // none: the page was built but isn't on screen
+            Action<int> changed = i => _picked = i;
+            if (_row) _row.AddOnChangedDelegate(changed);      // none: the page was built but isn't on screen
         }
 
         private static void Rebuild(UICanvas view, int index)

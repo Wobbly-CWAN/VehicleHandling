@@ -33,31 +33,34 @@ namespace VehicleHandling
 
         internal static AccessTools.FieldRef<PlayerPlaneMovement, float> Speed, Lift, Top, Acceleration, Turn, GroundRadius;
         internal static AccessTools.FieldRef<PlayerHelicopterMovement, float> Forward, Side, Frequency, Easing;
-        private static AccessTools.FieldRef<PlayerPlaneMovement, Transform> _groundAt;
+        private static Func<PlayerPlaneMovement, Transform> _groundAt;
         private static AccessTools.FieldRef<PlayerPlaneMovement, LayerMask> _groundMask;
         private static AccessTools.FieldRef<PlayerPlaneJet, float> _gearDownTop, _gearUpTop;
         private static bool _found;
 
         private sealed class Slot { public Craft Craft; }
-        private static readonly ConditionalWeakTable<Component, Slot> Slots = new ConditionalWeakTable<Component, Slot>();
+        private static readonly PerObject<Component, Slot> Slots = new PerObject<Component, Slot>();
+
+        /// <summary>When a world unloads.</summary>
+        public static void WorldGone() => Slots.WorldGone();
 
         public static void FindFields()
         {
             if (_found) return;
-            Speed = AccessTools.FieldRefAccess<PlayerPlaneMovement, float>("currentSpeed");
-            Lift = AccessTools.FieldRefAccess<PlayerPlaneMovement, float>("liftSpeed");
-            Top = AccessTools.FieldRefAccess<PlayerPlaneMovement, float>("forwardMaxSpeed");
-            Acceleration = AccessTools.FieldRefAccess<PlayerPlaneMovement, float>("accerationSpeed");
-            Turn = AccessTools.FieldRefAccess<PlayerPlaneMovement, float>("rotationSpeed");
-            GroundRadius = AccessTools.FieldRefAccess<PlayerPlaneMovement, float>("groundedRadius");
-            _groundAt = AccessTools.FieldRefAccess<PlayerPlaneMovement, Transform>("groundedOverrideTransform");
-            _groundMask = AccessTools.FieldRefAccess<PlayerPlaneMovement, LayerMask>("layerMask");
-            _gearDownTop = AccessTools.FieldRefAccess<PlayerPlaneJet, float>("gearDownForwardMaxSpeed");
-            _gearUpTop = AccessTools.FieldRefAccess<PlayerPlaneJet, float>("gearUpForwardMaxSpeed");
-            Forward = AccessTools.FieldRefAccess<PlayerHelicopterMovement, float>("speed");
-            Side = AccessTools.FieldRefAccess<PlayerHelicopterMovement, float>("sideSpeed");
-            Frequency = AccessTools.FieldRefAccess<PlayerHelicopterMovement, float>("rotationTargetFrequency");
-            Easing = AccessTools.FieldRefAccess<PlayerHelicopterMovement, float>("rotationSpeed");
+            Speed = GameFields.Ref<PlayerPlaneMovement, float>("currentSpeed");
+            Lift = GameFields.Ref<PlayerPlaneMovement, float>("liftSpeed");
+            Top = GameFields.Ref<PlayerPlaneMovement, float>("forwardMaxSpeed");
+            Acceleration = GameFields.Ref<PlayerPlaneMovement, float>("accerationSpeed");
+            Turn = GameFields.Ref<PlayerPlaneMovement, float>("rotationSpeed");
+            GroundRadius = GameFields.Ref<PlayerPlaneMovement, float>("groundedRadius");
+            _groundAt = GameFields.Get<PlayerPlaneMovement, Transform>("groundedOverrideTransform");
+            _groundMask = GameFields.Ref<PlayerPlaneMovement, LayerMask>("layerMask");
+            _gearDownTop = GameFields.Ref<PlayerPlaneJet, float>("gearDownForwardMaxSpeed");
+            _gearUpTop = GameFields.Ref<PlayerPlaneJet, float>("gearUpForwardMaxSpeed");
+            Forward = GameFields.Ref<PlayerHelicopterMovement, float>("speed");
+            Side = GameFields.Ref<PlayerHelicopterMovement, float>("sideSpeed");
+            Frequency = GameFields.Ref<PlayerHelicopterMovement, float>("rotationTargetFrequency");
+            Easing = GameFields.Ref<PlayerHelicopterMovement, float>("rotationSpeed");
             _found = true;
         }
 
@@ -101,7 +104,8 @@ namespace VehicleHandling
         {
             var g = Physics.gravity;
             if (!Body.useGravity || !CraftRule.Normal(g.x, g.y, g.z)) return false;
-            if (!Body.TryGetComponent<GravityRigidbody>(out var zone)) return true;
+            var zone = Body.GetComponent<GravityRigidbody>();
+            if (!zone) return true;
             g = zone.GetCurrentGravity();
             return CraftRule.Normal(g.x, g.y, g.z);
         }
@@ -166,7 +170,7 @@ namespace VehicleHandling
             if (Time.time < _next) return;
             _next = Time.time + Every;
             if (_mask == 0) _mask = ~LayerMask.GetMask("Ragdoll", "DynamicObject");
-            int n = Physics.RaycastNonAlloc(at + Vector3.up * From, Vector3.down, Hits, Far, _mask, QueryTriggerInteraction.Ignore);      // other vehicles too: a plane can stand on one
+            int n = GamePhysics.RaycastNonAlloc(at + Vector3.up * From, Vector3.down, Hits, Far, _mask, QueryTriggerInteraction.Ignore);      // other vehicles too: a plane can stand on one
             bool hit = false; RaycastHit h = default;
             for (int i = 0; i < n; i++)
                 if ((!hit || Hits[i].distance < h.distance) && !Hits[i].transform.IsChildOf(craft)) { h = Hits[i]; hit = true; }
@@ -182,7 +186,7 @@ namespace VehicleHandling
         private static float AboveWater(Vector3 at)
         {
             if (_water == 0) _water = LayerMask.GetMask("Water");
-            int n = Physics.RaycastNonAlloc(at + Vector3.up * From, Vector3.down, Hits, Far, _water, QueryTriggerInteraction.Collide);
+            int n = GamePhysics.RaycastNonAlloc(at + Vector3.up * From, Vector3.down, Hits, Far, _water, QueryTriggerInteraction.Collide);
             float d = float.MaxValue;
             for (int i = 0; i < n; i++)
                 if (Hits[i].distance < d && Hits[i].collider.isTrigger && Hits[i].collider.GetComponentInParent<Water>()) d = Hits[i].distance;

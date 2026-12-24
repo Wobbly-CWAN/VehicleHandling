@@ -30,3 +30,5 @@ Game|PlayerHelicopterMovement|field|speed|
 Game|PlayerHelicopterMovement|field|sideSpeed|
 Game|PlayerHelicopterMovement|field|rotationTargetFrequency|
 Game|PlayerHelicopterMovement|field|rotationSpeed|
+Game|CameraFocusVehicle|field|rewired_LookLeft|
+Game|CameraFocusVehicle|field|rewired_LookRight|

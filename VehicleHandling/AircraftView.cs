@@ -10,30 +10,32 @@ namespace VehicleHandling
     /// smoothing stay the game's. Steering with the view leaves the game's camera untouched.</summary>
     internal static class AircraftView
     {
+        private const int NoAction = -1;      // Rewired answers false for it, without a log line
         private const float LagTimes = 1.5f, Looked = 0.05f, ShakeEvery = 0.25f;
 
         private sealed class State { public readonly AircraftCamera Camera = new AircraftCamera(); public int Frame = -2; public Vector3 Position; public float Shaken; public PlayerVehicle Vehicle; public int Held = -2; }
 
-        private static readonly ConditionalWeakTable<CameraFocusVehicle, State> States = new ConditionalWeakTable<CameraFocusVehicle, State>();
+        private static readonly PerObject<CameraFocusVehicle, State> States = new PerObject<CameraFocusVehicle, State>();
         private static AccessTools.FieldRef<CameraFocusVehicle, Vector3> _eulers;
-        private static bool _noSideViews;
+        private static AccessTools.FieldRef<CameraFocusVehicle, int> _lookLeft, _lookRight;
+        internal struct SideViews { public bool Off; public int Left, Right; }
         public static bool Failed { get; private set; }
+
+        /// <summary>When a world unloads.</summary>
+        public static void WorldGone() => States.WorldGone();
 
         public static void Install(PatchGroup g)
         {
             Craft.FindFields();
-            _eulers = AccessTools.FieldRefAccess<CameraFocusVehicle, Vector3>("rotationEulers");
-            // first, so its caller is compiled again afterwards and can't keep an inlined copy
-            g.Harmony.Patch(g.Method(typeof(GameplayCamera), "GetButton", typeof(int)), postfix: new HarmonyMethod(typeof(AircraftView), nameof(AfterGetButton)));
-            g.Harmony.Patch(g.Method(typeof(CameraFocusVehicle), "UpdateCamera", typeof(GameplayCamera)),
+            _eulers = GameFields.Ref<CameraFocusVehicle, Vector3>("rotationEulers");
+            _lookLeft = GameFields.Ref<CameraFocusVehicle, int>("rewired_LookLeft"); _lookRight = GameFields.Ref<CameraFocusVehicle, int>("rewired_LookRight");
+            g.Patch(g.Method(typeof(CameraFocusVehicle), "UpdateCamera", typeof(GameplayCamera)),
                 prefix: new HarmonyMethod(typeof(AircraftView), nameof(Before)), finalizer: new HarmonyMethod(typeof(AircraftView), nameof(After)));
         }
 
-        // LB and RB slide a helicopter, so they show no side view there. True only while UpdateCamera of such a helicopter's camera runs.
-        private static void AfterGetButton(ref bool __result) { if (_noSideViews) __result = false; }
-
-        private static void Before(CameraFocusVehicle __instance, GameplayCamera __0)
+        private static void Before(CameraFocusVehicle __instance, GameplayCamera __0, out SideViews __state)
         {
+            __state = default;
             if (Failed) return;
             try
             {
@@ -62,13 +64,15 @@ namespace VehicleHandling
                 s.Camera.Step(ref yaw, ref pitch, c.Root.eulerAngles.y, climb, speed, c.Ground.Height, v.y, plane, Mathf.Abs(x) > Looked || Mathf.Abs(y) > Looked, side,
                     CameraHeading.SmoothTime(Settings.CameraLag.Value) * LagTimes, dt);
                 angles.y = yaw; angles.x = pitch;
-                _noSideViews = !plane;
+                // LB and RB slide a helicopter, so they show no side view there: for this call the game asks for an action that doesn't exist.
+                if (!plane) { __state = new SideViews { Off = true, Left = _lookLeft(__instance), Right = _lookRight(__instance) }; _lookLeft(__instance) = _lookRight(__instance) = NoAction; }
                 if (plane) Shake(c, s, __0);
             }
-            catch (Exception e) { Failed = true; _noSideViews = false; Plugin.Error("aircraft camera: the game's own from here on: " + e); }
+            catch (Exception e) { Failed = true; Plugin.Error("aircraft camera: the game's own from here on: " + e); }
         }
 
-        private static void After() => _noSideViews = false;
+        // A finalizer, so the two actions come back even if the game's own code throws.
+        private static void After(CameraFocusVehicle __instance, SideViews __state) { if (__state.Off) { _lookLeft(__instance) = __state.Left; _lookRight(__instance) = __state.Right; } }
 
         private static void Shake(Craft c, State s, GameplayCamera camera)
         {

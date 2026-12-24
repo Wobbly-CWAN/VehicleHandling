@@ -18,7 +18,7 @@ namespace VehicleHandling
         {
             Shown s = null;
             foreach (var x in All) if (x.Craft == c) { s = x; break; }
-            var last = player.controllers.GetLastActiveController();
+            var last = GameKeys.LastActive(player);
             // Nothing touched yet, or the pad just dropped out: the game has no picture for any line then and shows its placeholder, a D-pad pointing down.
             // So no new lines until a device is known; then ours go in again, which makes the game sort its own lines anew too.
             if (last == null) { if (s != null) s.Stale = true; return; }
@@ -90,9 +90,9 @@ namespace VehicleHandling
 
         private static string Key(Player player, string action, Pole? way)
         {
-            var last = player.controllers.GetLastActiveController();
+            var last = GameKeys.LastActive(player);
             var from = last != null && last.type == ControllerType.Joystick ? last : player.controllers.GetController(ControllerType.Keyboard, 0);
-            var map = from == null ? null : InputGlyphs.GetActionElementMap(player, from, ReInput.mapping.GetActionId(action), way);
+            var map = from == null ? null : GameKeys.Map(player, from, ReInput.mapping.GetActionId(action), way);
             string name = map?.elementIdentifierName;
             if (string.IsNullOrEmpty(name)) return null;
             switch (name)

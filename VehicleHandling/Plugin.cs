@@ -67,14 +67,14 @@ namespace VehicleHandling
                 Part(ModPatches.Group(this, "helicopter steering", AircraftInput.InstallHelicopters));
             }
             Part(ModPatches.Group(this, "plane flight", PlaneFlight.Install));
-            ModWorld.Unloading += _ => AircraftInput.Clear();
+            ModWorld.Unloading += _ => { AircraftInput.Clear(); AircraftView.WorldGone(); Craft.WorldGone(); };
             PageRebuild.Find();
             HandlingPage.SteeringStopped = g => AircraftView.Failed || (g == AircraftSettings.PlanesGroup ? AircraftInput.PlanesFailed : AircraftInput.HelicoptersFailed);
             HandlingPage.Add(this);
             var group = ModPatches.Group(this, "cars", g =>
             {
                 CarSession.FindFields();
-                g.Harmony.Patch(g.Method(typeof(PlayerVehicleRoadMovement), "UpdateWheels", typeof(float), typeof(float), typeof(bool)),
+                g.Patch(g.Method(typeof(PlayerVehicleRoadMovement), "UpdateWheels", typeof(float), typeof(float), typeof(bool)),
                     postfix: new HarmonyMethod(typeof(Plugin), nameof(UpdateWheelsPostfix)));
             });
             Part(group);

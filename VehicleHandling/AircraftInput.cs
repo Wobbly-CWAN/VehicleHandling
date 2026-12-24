@@ -9,9 +9,6 @@ namespace VehicleHandling
     /// <summary>The pilot's own PC: stick and keys instead of the view. Sends the same message as the game, so it works on any host.</summary>
     internal static class AircraftInput
     {
-        private delegate void Send<TComponent, TInput>(TComponent c, TInput input, bool always);
-        private static Send<InputBufferMonoBehaviour<PlaneInput>, PlaneInput> _sendPlane;
-        private static Send<InputBufferMonoBehaviour<HelicopterInput>, HelicopterInput> _sendHelicopter;
         private static bool _planeActions, _helicopterActions;      // looked up
         private static int _throttle, _steer, _height, _vertical, _shift, _left, _right;
         private static readonly System.Collections.Generic.List<Craft> Flown = new System.Collections.Generic.List<Craft>();      // planes steered from here, for Tick
@@ -21,20 +18,17 @@ namespace VehicleHandling
         public static void InstallPlanes(PatchGroup g)
         {
             Craft.FindFields();
-            _sendPlane = Sender<PlaneInput>();
-            g.Harmony.Patch(g.Method(typeof(PlayerPlaneInput), "HandleInput"), prefix: new HarmonyMethod(typeof(AircraftInput), nameof(BeforePlane)));
+            GameSend.FindPlane();
+            g.Patch(g.Method(typeof(PlayerPlaneInput), "HandleInput"), prefix: new HarmonyMethod(typeof(AircraftInput), nameof(BeforePlane)));
         }
 
         public static void InstallHelicopters(PatchGroup g)
         {
             Craft.FindFields();
-            _sendHelicopter = Sender<HelicopterInput>();
-            g.Harmony.Patch(g.Method(typeof(PlayerHelicopterInput), "HandleInput"), prefix: new HarmonyMethod(typeof(AircraftInput), nameof(BeforeHelicopter)));
+            GameSend.FindHelicopter();
+            g.Patch(g.Method(typeof(PlayerHelicopterInput), "HandleInput"), prefix: new HarmonyMethod(typeof(AircraftInput), nameof(BeforeHelicopter)));
         }
 
-        private static Send<InputBufferMonoBehaviour<T>, T> Sender<T>() where T : struct, IInput =>
-            (Send<InputBufferMonoBehaviour<T>, T>)Delegate.CreateDelegate(typeof(Send<InputBufferMonoBehaviour<T>, T>),
-                AccessTools.DeclaredMethod(typeof(InputBufferMonoBehaviour<T>), "EnqueueInput", new[] { typeof(T), typeof(bool) }));
 
         /// <summary>The game's input actions, at the first use in each world: Rewired starts after the plugins, so there is nothing to ask at load.
         /// False: Rewired isn't running, ask again next time. Throws if the game lacks an action.</summary>
@@ -115,7 +109,7 @@ namespace VehicleHandling
                 LandHeight = c.Ground.LandFlat ? c.Ground.LandHeight : float.MaxValue, InWater = c.InWater,
             };
             c.PlaneSteer.Step(view, turn, climb, throttle, AircraftSettings.PlaneTurn.Value, AircraftSettings.LandingHelp.Value, dt);
-            _sendPlane(c.PlaneInput, new PlaneInput { acceleration = throttle, xRotationAngle = c.PlaneSteer.OutPitch, yRotationAngle = c.PlaneSteer.OutYaw }, always);
+            GameSend.Plane(c.PlaneInput, new PlaneInput { acceleration = throttle, xRotationAngle = c.PlaneSteer.OutPitch, yRotationAngle = c.PlaneSteer.OutYaw }, always);
         }
 
         private static bool BeforeHelicopter(PlayerHelicopterInput __instance)
@@ -139,7 +133,7 @@ namespace VehicleHandling
                 var flat = c.Velocity; flat.y = 0f;
                 c.HelicopterSteer.Step(c.Root.eulerAngles.y, flat.magnitude, m.GetCurrentPropellerSpeed() >= 1400f, shift ? 0f : steer, slide,
                     AircraftSettings.HelicopterTurn.Value, Craft.Easing(m), Craft.Frequency(m), dt);
-                _sendHelicopter(__instance, new HelicopterInput
+                GameSend.Helicopter(__instance, new HelicopterInput
                 {
                     acceleration = player.GetAxis(_vertical), heightInput = player.GetAxis(_height), sideInput = c.HelicopterSteer.OutSide,
                     xRotationAngle = 0f, yRotationAngle = c.HelicopterSteer.OutYaw,
