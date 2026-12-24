@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Needs ModdingToolkit 0.6.0. CWAN installs it along with this update.
+- When something pushes a plane in the air, a gust from another mod for example, the plane is now carried along for about a second. Before, it shrugged most pushes off.
+- When another mod picks up your car, motorcycle or plane and says so, Vehicle Handling leaves it alone until it lets go.
+- If you have two mods that change how planes fly, you can choose which one does it: Mods, Modding Toolkit, "Plane flight".
+- Without other mods pushing you around, everything drives and flies as in 1.0.1.
+
 ## 1.0.1
 
 - When a tornado from the Disasters mod throws your plane or helicopter, the view no longer spins with it.

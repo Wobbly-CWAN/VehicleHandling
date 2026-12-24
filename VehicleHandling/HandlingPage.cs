@@ -53,6 +53,8 @@ namespace VehicleHandling
             {
                 page.Note(group == AircraftSettings.PlanesGroup ? "Planes: the host's game decides how they fly. Steering and camera are yours."
                     : "Helicopters: they fly as in the game. Only steering and camera change.");
+                if (group == AircraftSettings.PlanesGroup && PlaneFlight.FlownBy != null)
+                    page.Note("Planes are flown by " + PlaneFlight.FlownBy + " now. Change it in Mods > Modding Toolkit > Plane flight.");
                 page.Note("Apply saves every group. Default resets what this page shows.");
                 if (SteeringStopped(group))
                     page.Note("Own controls stopped after an error, so steering is with the view until the game restarts. The log says why.");

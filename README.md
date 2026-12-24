@@ -24,6 +24,7 @@ It's on once installed. Everything can be changed or switched off in the game: p
 - Too slow, a plane sinks in a glide instead of falling out of the sky. The view shakes a little as a warning.
 - Let go of the throttle and the plane keeps about half power. Hold the brake to cut the engine and glide down.
 - Landing is up to you: ease off the descend key before you touch down, or the plane can explode. "Landing help" in the settings eases the descent for you; it's off by default.
+- Wind and pushes from other mods carry a plane along for about a second.
 
 **Helicopters**
 - They fly as in the normal game. Only the steering and the camera change.
@@ -64,7 +65,7 @@ One page, for all worlds. **Settings for** picks what the rows below it change: 
 
 Install it with [CWAN](https://github.com/Wobbly-CWAN/CWAN), the Wobbly Life mod manager. It brings BepInEx and [ModdingToolkit](https://github.com/Wobbly-CWAN/ModdingToolkit) along.
 
-By hand: install BepInEx 5 and ModdingToolkit 0.4.7 or later, then unzip the release so you get `BepInEx/plugins/VehicleHandling/VehicleHandling.dll`.
+By hand: install BepInEx 5 and ModdingToolkit 0.6.0 or later, then unzip the release so you get `BepInEx/plugins/VehicleHandling/VehicleHandling.dll`.
 
 ## Online
 
@@ -86,6 +87,7 @@ Tested online with two PCs. When the host's PC is struggling, vehicles can jerk 
 - The motorbike and the rocket bike can touch the ground with their underside in hard turns.
 - A vehicle towing a trailer drives as in the normal game until you unhook it.
 - Left alone: cars driven by the game, tanks, trailers, vehicles with a top speed of 35 mph or less, space vehicles, UFOs, drones, balloons, and aircraft from other mods.
+- If another mod changes how planes fly, only one of them does it. Pick which one in Mods, Modding Toolkit, "Plane flight".
 - Not tested yet: split-screen and air races. Gamepads have had little testing.
 - If a game update changes something the mod needs, that part switches off, says so in the BepInEx log, and the game's own handling is back.
 

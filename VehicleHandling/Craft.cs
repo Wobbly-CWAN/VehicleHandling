@@ -25,11 +25,10 @@ namespace VehicleHandling
         private Vector3 _position;
 
         // flown on this PC as the host
-        public readonly Flight Flight = new Flight();
-        public readonly Resting Resting = new Resting();
-        public bool Flying, Blocked, FromWater;
-        public Vector3 FlownAt;
-        public float LastStep = -10f, OffGround;
+        public bool Blocked;
+        public readonly PlanePass Pass = new PlanePass();
+        public FlightTuning Tuning;             // this step's, from the game's own values
+        public float DecidedAt = -10f;
 
         internal static AccessTools.FieldRef<PlayerPlaneMovement, float> Speed, Lift, Top, Acceleration, Turn, GroundRadius;
         internal static AccessTools.FieldRef<PlayerHelicopterMovement, float> Forward, Side, Frequency, Easing;

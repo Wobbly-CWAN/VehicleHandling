@@ -50,8 +50,14 @@ namespace VehicleHandling
         private static PatchGroup Part(PatchGroup g) { Parts.Add(g); return g; }
 
         /// <summary>For the self-test: the patch groups that are missing or off, "" for none.</summary>
-        internal static string PartsOff() => string.Join("; ", new[] { "aircraft camera", "plane steering", "helicopter steering", "plane flight", "cars", "car camera" }
-            .Where(n => !Parts.Any(g => g.Name == n && g.Active)).Select(n => n + " (" + (Parts.FirstOrDefault(g => g.Name == n)?.Error ?? "never installed") + ")").ToArray());
+        internal static string PartsOff()
+        {
+            var off = string.Join("; ", new[] { "aircraft camera", "plane steering", "helicopter steering", "plane flight", "cars", "car camera" }
+                .Where(n => !Parts.Any(g => g.Name == n && g.Active)).Select(n => n + " (" + (Parts.FirstOrDefault(g => g.Name == n)?.Error ?? "never installed") + ")").ToArray());
+            var hooks = PlaneFlight.Off();
+            if (hooks.Length > 0) off += (off.Length > 0 ? "; " : "") + "plane hooks (" + hooks + ")";
+            return off;
+        }
 
         protected override bool AutoPatch => false;
 
@@ -66,7 +72,11 @@ namespace VehicleHandling
                 Part(ModPatches.Group(this, "plane steering", AircraftInput.InstallPlanes));
                 Part(ModPatches.Group(this, "helicopter steering", AircraftInput.InstallHelicopters));
             }
-            Part(ModPatches.Group(this, "plane flight", PlaneFlight.Install));
+            if (Part(ModPatches.Group(this, "plane flight", PlaneFlight.Install)).Active)
+            {
+                PlaneFlight.Register();
+                if (PlaneFlight.Off().Length > 0) Log.LogError("Planes fly as in the normal game: " + PlaneFlight.Off());
+            }
             ModWorld.Unloading += _ => { AircraftInput.Clear(); AircraftView.WorldGone(); Craft.WorldGone(); };
             PageRebuild.Find();
             HandlingPage.SteeringStopped = g => AircraftView.Failed || (g == AircraftSettings.PlanesGroup ? AircraftInput.PlanesFailed : AircraftInput.HelicoptersFailed);
