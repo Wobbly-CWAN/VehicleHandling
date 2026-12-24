@@ -59,11 +59,13 @@ namespace VehicleHandling
         private readonly Scooter _scooter;
         private readonly float _scooterForce, _tipHalf;
         private float _arm, _lean, _ease, _air, _slideFrom = NarrowMath.SlideStart;
+        private readonly HandBack _handBack = new HandBack();
 
         // the last step's values, for tests
         public float RearSlipDeg { get; private set; }
         public float LockDeg { get; private set; }
         public float StabiliserAccel { get; private set; }
+        public float HelpShare => _handBack.Share;
         public CarSession(PlayerVehicleRoadMovement move, VehicleClass c)
         {
             _class = c;
@@ -294,6 +296,15 @@ namespace VehicleHandling
             var position = _rb.position;
             if (_hasLastPosition && (position - _lastPosition).sqrMagnitude > 25f) { _stabiliser.Clear(); _lean = _ease = 0f; }     // teleport or respawn
             _lastPosition = position; _hasLastPosition = true;
+            // Another mod holds it (a tornado): nothing of ours turns or pushes the body. Steering, grip and brakes only work through a tyre on the ground.
+            bool held = Claims.On(_rb);
+            float help = _handBack.Step(held, dt);
+            if (held)
+            {
+                _stabiliser.Clear(); _lean = _ease = _air = 0f;
+                RearSlipDeg = b * HandlingMath.Deg; LockDeg = steerLock; StabiliserAccel = 0f;
+                return;
+            }
             float a = _stabiliser.Step((SlideMode)(int)_t.SlideControlMode, _t.SlideControlStrength / 100f, Settings.HoldAngle.Value, dt,
                 b, v, vz, yaw, (float)grounded / _wheels.Count, handbrake || _sinceHandbrake < Mathf.Max(0.4f, _t.GripReturn), Settings.FreeHoldAngle.Value);
             if (_bike)
@@ -301,6 +312,7 @@ namespace VehicleHandling
                 _air = grounded == 0 ? _air + dt : 0f;
                 if (_air > NarrowMath.AirWait && up.y > 0.5f && _sinceHandbrake >= 0.4f) a += NarrowMath.AirYaw(vx, vz, yaw);
             }
+            a *= help;
             if (a != 0f) _rb.AddTorque(up * a, ForceMode.Acceleration);
 
             if (_bike || _three)
@@ -315,13 +327,13 @@ namespace VehicleHandling
                     float want = grounded * 2 >= _wheels.Count ? NarrowMath.LeanTarget(turn, gravity, most) : 0f;
                     _lean = HandlingMath.MoveTowards(_lean, want, NarrowMath.LeanRate(_t.Feel) * dt);
                     float spring = _scooter && _scooter.enabled ? _scooterForce : 0f;
-                    _rb.AddTorque(fwd * NarrowMath.RollAccel(roll, _lean, rate, spring, fwd.y), ForceMode.Acceleration);
+                    _rb.AddTorque(fwd * (NarrowMath.RollAccel(roll, _lean, rate, spring, fwd.y) * help), ForceMode.Acceleration);
                     // the game pushes a tilted vehicle for hill starts; a lean alone is no hill
                     float push = NarrowMath.FalseHillPush(_move.GetCurrentSpeed(), _maxTorque(_move) * acceleration * _damageSpeedMul(_move), handbrake,
                         _topSpeedMph(_move), Vector3.Angle(Vector3.up, up), fwd.y);
                     if (push != 0f) _rb.AddForce(fwd * -push, ForceMode.Acceleration);
                 }
-                else if (grounded > 0) _rb.AddTorque(fwd * (-NarrowMath.ThreeRollDamping * rate), ForceMode.Acceleration);
+                else if (grounded > 0) _rb.AddTorque(fwd * (-NarrowMath.ThreeRollDamping * rate * help), ForceMode.Acceleration);
             }
 
             RearSlipDeg = b * HandlingMath.Deg;

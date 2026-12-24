@@ -45,8 +45,9 @@ namespace VehicleHandling
 
                 var s = States.GetOrCreateValue(__instance);
                 if (!s.Vehicle) s.Vehicle = c.Root.GetComponent<PlayerVehicle>();
-                // Something else has the craft and switched its controls off (a tornado): it tumbles, so only the player turns the view until they work again.
-                if (!s.Vehicle.IsVehicleEnabled()) { s.Held = Time.frameCount; return; }
+                // Something else has the craft: another mod says it holds it, or its controls are switched off (a tornado). It tumbles, so only the player
+                // turns the view until that ends. Both are asked: not every mod says so, and on a guest's PC only the controls tell.
+                if (Claims.On(c.Body) || !s.Vehicle.IsVehicleEnabled()) { s.Held = Time.frameCount; return; }
                 float dt = Time.deltaTime;
                 if (s.Frame < Time.frameCount - 1 || (c.Root.position - s.Position).magnitude > 5f + 300f * dt) s.Camera.Reset();
                 s.Frame = Time.frameCount; s.Position = c.Root.position;

@@ -6,13 +6,13 @@
     <AssemblyName>VehicleHandling</AssemblyName>
     <RootNamespace>VehicleHandling</RootNamespace>
     <Product>Vehicle Handling</Product>
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
     <BepInExPluginGuid>cwan.vehiclehandling</BepInExPluginGuid>
     <BepInExPluginName>Vehicle Handling</BepInExPluginName>
     <Editions>Steam</Editions>
     <GameIgnoresAccessChecks>false</GameIgnoresAccessChecks>
     <!-- The oldest toolkit the mod needs: the package it builds against, MyPluginInfo.TOOLKIT_MIN and the netkan's min_version. -->
-    <ToolkitVersion>0.4.7</ToolkitVersion>
+    <ToolkitVersion>0.6.0</ToolkitVersion>
   </PropertyGroup>
 
   <ItemGroup>

@@ -16,6 +16,9 @@
     <Compile Include="../VehicleHandling/AircraftCamera.cs" Link="AircraftCamera.cs" />
     <Compile Include="../VehicleHandling/CraftRule.cs" Link="CraftRule.cs" />
     <Compile Include="../VehicleHandling/HintText.cs" Link="HintText.cs" />
+    <Compile Include="../VehicleHandling/Drift.cs" Link="Drift.cs" />
+    <Compile Include="../VehicleHandling/PlanePass.cs" Link="PlanePass.cs" />
+    <Compile Include="../VehicleHandling/HandBack.cs" Link="HandBack.cs" />
     <None Include="data/flight-crafts.json" Link="flight-crafts.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="data/bikes2-golden.json" Link="bikes2-golden.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="data/golden-handling.json" Link="golden-handling.json" CopyToOutputDirectory="PreserveNewest" />
