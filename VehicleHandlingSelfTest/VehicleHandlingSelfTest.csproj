@@ -5,7 +5,7 @@
     <AssemblyName>VehicleHandlingSelfTest</AssemblyName>
     <Version>0.0.1</Version>
     <BepInExPluginGuid>cwan.vehiclehandlingselftest</BepInExPluginGuid>
-    <ToolkitVersion>0.4.8</ToolkitVersion>
+    <ToolkitVersion>0.6.0</ToolkitVersion>
     <KitDll Condition="'$(KitDir)' != ''">$(KitDir)/$(TargetFramework)/ModdingToolkit.Testing.dll</KitDll>
   </PropertyGroup>
 
