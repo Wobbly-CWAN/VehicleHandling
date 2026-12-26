@@ -2,7 +2,7 @@
 
 ## 1.1.0
 
-- Needs ModdingToolkit 0.6.0. CWAN installs it along with this update.
+- Needs ModdingToolkit 0.6.0, which also fixes the car camera at high frame rates. In CWAN, press Update all and Apply. If a mod still offers an update, do it once more.
 - When something pushes a plane in the air, a gust from another mod for example, the plane is now carried along for about a second. Before, it shrugged most pushes off.
 - When another mod picks up your car, motorcycle or plane and says so, Vehicle Handling leaves it alone until it lets go.
 - If you have two mods that change how planes fly, you can choose which one does it: Mods, Modding Toolkit, "Plane flight".
