@@ -14,6 +14,8 @@
     <GameIgnoresAccessChecks>false</GameIgnoresAccessChecks>
     <!-- The oldest toolkit the mod needs: the package it builds against, MyPluginInfo.TOOLKIT_MIN and the netkan's min_version. -->
     <ToolkitVersion>0.6.0</ToolkitVersion>
+    <!-- Steam only for now. Both editions: -p:Editions="Steam%3BGamePass" -->
+    <Editions Condition="'$(Editions)' == ''">Steam</Editions>
   </PropertyGroup>
 
   <ItemGroup>
