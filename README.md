@@ -65,7 +65,7 @@ One page, for all worlds. **Settings for** picks what the rows below it change: 
 
 Install it with [CWAN](https://github.com/Wobbly-CWAN/CWAN), the Wobbly Life mod manager. It brings BepInEx and [ModdingToolkit](https://github.com/Wobbly-CWAN/ModdingToolkit) along.
 
-By hand: install BepInEx 5 and ModdingToolkit 0.6.0 or later, then unzip the release so you get `BepInEx/plugins/VehicleHandling/VehicleHandling.dll`.
+By hand: install BepInEx (5 on Steam, 6 on Game Pass) and ModdingToolkit 0.6.0 or later, then unzip the release so you get `BepInEx/plugins/VehicleHandling/VehicleHandling.dll`. Game Pass takes the `-IL2CPP` zip.
 
 ## Online
 
@@ -77,11 +77,12 @@ Not everyone needs the mod. The host's game moves the vehicles, and each player'
 | Only you, as a guest | The game's own | Yours |
 | Both | Changed, with the host's settings | For each player who has it |
 
-Tested online with two PCs. When the host's PC is struggling, vehicles can jerk on the other players' screens; the normal game does that too. Please [report](https://github.com/Wobbly-CWAN/VehicleHandling/issues) anything odd.
+Tested online with two PCs on Steam. Not tried yet with a PC Game Pass player or host. When the host's PC is struggling, vehicles can jerk on the other players' screens; the normal game does that too. Please [report](https://github.com/Wobbly-CWAN/VehicleHandling/issues) anything odd.
 
 ## Limits
 
-- For game 1.2 on Steam. Not for PC Game Pass yet.
+- For game 1.2, on Steam and PC Game Pass.
+- On PC Game Pass it has been tested with one player. Playing online there hasn't been tried.
 - Planes still explode when they hit something hard. Those rules are the game's.
 - A motorcycle can still spin on very steep slopes or after a bad landing.
 - The motorbike and the rocket bike can touch the ground with their underside in hard turns.

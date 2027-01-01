@@ -6,7 +6,7 @@
     <AssemblyName>VehicleHandling</AssemblyName>
     <RootNamespace>VehicleHandling</RootNamespace>
     <Product>Vehicle Handling</Product>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <BepInExPluginGuid>cwan.vehiclehandling</BepInExPluginGuid>
     <BepInExPluginName>Vehicle Handling</BepInExPluginName>
     <!-- Il2Cpp/Edition.Il2Cpp.cs reads the game's fields in place. -->
@@ -14,8 +14,8 @@
     <GameIgnoresAccessChecks>false</GameIgnoresAccessChecks>
     <!-- The oldest toolkit the mod needs: the package it builds against, MyPluginInfo.TOOLKIT_MIN and the netkan's min_version. -->
     <ToolkitVersion>0.6.0</ToolkitVersion>
-    <!-- Steam only for now. Both editions: -p:Editions="Steam%3BGamePass" -->
-    <Editions Condition="'$(Editions)' == ''">Steam</Editions>
+    <!-- Both editions. One alone: -p:Editions=Steam or -p:Editions=GamePass. -->
+    <Editions Condition="'$(Editions)' == ''">Steam;GamePass</Editions>
   </PropertyGroup>
 
   <ItemGroup>

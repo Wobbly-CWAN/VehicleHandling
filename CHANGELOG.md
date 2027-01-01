@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Now on PC Game Pass too (game version 1.2). Game Pass takes the `-IL2CPP` zip.
+- Playing online on Game Pass hasn't been tried yet.
+- Vehicles drive and fly as in 1.1.0.
+
 ## 1.1.0
 
 - Needs ModdingToolkit 0.6.0, which also fixes the car camera at high frame rates. In CWAN, press Update all and Apply. If a mod still offers an update, do it once more.
