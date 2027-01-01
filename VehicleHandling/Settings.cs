@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;
+using ModdingToolkit;
 using UnityEngine;
 
 namespace VehicleHandling
@@ -14,6 +15,9 @@ namespace VehicleHandling
         public static int Revision { get; private set; }
 
         public static ConfigEntry<bool> Enabled, HeavySprings, HoldAngle, TruckRide, SettingsTip;
+        public const string Feature = "vehicle-handling";
+        /// <summary>The mod changes cars and planes now: switched on, and no game mode keeps it off. Camera and aircraft steering ask Enabled alone.</summary>
+        public static bool On => Enabled.Value && ModGameMode.Allows(Feature);
         public static ConfigEntry<Preset> PresetEntry;
         public static ConfigEntry<SlideMode> Mode;
         public static ConfigEntry<float> SteeringLimit, Strength, HandbrakeRearGrip, GripReturn, LeanDepth, BrakePeak, BrakeBuild, OverallGrip, FreeHoldAngle, CameraLag;

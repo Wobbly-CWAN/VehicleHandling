@@ -50,6 +50,10 @@ namespace VehicleHandling
             check(CraftRule.Normal(0, -19.62f, 0), "island gravity");
             foreach (var g in new[] { -9.82f, -9.81f, -4f, -7.81f, -18f, -4.91f, 0f, 19.62f }) check(!CraftRule.Normal(0, g, 0), "gravity " + g + ": step aside");
             check(!CraftRule.Normal(19.62f, 0, 0), "sideways gravity: step aside");
+            foreach (bool allowed in new[] { false, true })
+                foreach (bool authority in new[] { false, true })
+                    foreach (bool hostHasMod in new[] { false, true })
+                        check(CraftRule.HostLifts(allowed, authority, hostHasMod) == (allowed && (authority || hostHasMod)), $"host lifts: allowed {allowed}, authority {authority}, host has mod {hostHasMod}");
         }
     }
 }

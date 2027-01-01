@@ -146,7 +146,7 @@ namespace VehicleHandling
         }
 
         /// <summary>Lift speed as the host flies this plane.</summary>
-        public float LiftSpeed() => Net.IsAuthority || Net.HostHasMod(MyPluginInfo.PLUGIN_GUID) ? Mathf.Min(Lift(Plane), FlightTuning.LiftShareOfTop * GearDownTop) : Lift(Plane);
+        public float LiftSpeed() => CraftRule.HostLifts(ModGameMode.Allows(Settings.Feature), Net.IsAuthority, Net.HostHasMod(MyPluginInfo.PLUGIN_GUID)) ? Mathf.Min(Lift(Plane), FlightTuning.LiftShareOfTop * GearDownTop) : Lift(Plane);
     }
 
     /// <summary>What is below a craft, looked for ten times a second.</summary>

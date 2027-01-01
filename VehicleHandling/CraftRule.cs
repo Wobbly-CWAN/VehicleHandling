@@ -29,6 +29,9 @@ namespace VehicleHandling
             new[] { 1000f, 0.6f, 0.3f, 3f, 1f },          // RescueHelicopter
         };
 
+        /// <summary>Whether the host flies this plane with the mod's lift speed: its own game, or a host that has the mod, and no game mode keeps it off.</summary>
+        public static bool HostLifts(bool allowed, bool authority, bool hostHasMod) => allowed && (authority || hostHasMod);
+
         public const float Gravity = 19.62f;
 
         /// <param name="movementClass">The exact class name, so a class derived from it doesn't count.</param>

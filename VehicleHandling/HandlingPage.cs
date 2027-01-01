@@ -43,6 +43,8 @@ namespace VehicleHandling
         private static void General(SettingsPage page)
         {
             if (Net.IsOnlineClient) page.Note("The host's game decides how cars handle and planes fly. The camera and an aircraft's steering are yours.");
+            var off = Settings.Enabled.Value ? ModGameMode.WhyOff(Settings.Feature) : null;
+            if (off != null) page.Note(off + " The camera and aircraft steering still work.");
             page.Toggle("Vehicle handling", Settings.Enabled);
             page.Slider("Camera lag (%)", Settings.CameraLag, 0f, 100f);
         }

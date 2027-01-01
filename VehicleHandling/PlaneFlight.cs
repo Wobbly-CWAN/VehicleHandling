@@ -24,13 +24,14 @@ namespace VehicleHandling
             _lift = ModVehiclePipeline.On(Plugin.Instance, "lift speed", ModVehicleKind.Plane, ModVehicleStage.ValuesBefore, Lift);
             Settings.Enabled.SettingChanged += (_, __) => Own();
             AircraftSettings.Flight.SettingChanged += (_, __) => Own();
+            ModGameMode.Changed += Own;
             Own();
         }
 
         /// <summary>We ask for the planes only while our flight is on, so another mod can have them otherwise.</summary>
         private static void Own()
         {
-            bool want = Settings.Enabled.Value && AircraftSettings.Flight.Value;
+            bool want = Settings.On && AircraftSettings.Flight.Value;
             if (want && _flight == null) _flight = ModVehiclePipeline.OwnMovement(Plugin.Instance, "flight", ModVehicleKind.Plane, Wants, Fly);
             else if (!want && _flight != null) { _flight.Dispose(); _flight = null; }
         }
@@ -67,7 +68,7 @@ namespace VehicleHandling
             if (rested != speed) Craft.Speed(m) = speed = rested;
             if (!followed) p.Stop();                        // locked, no driver or no controls in between
             if (c.Blocked) return;
-            if (!Settings.Enabled.Value || !AircraftSettings.Flight.Value || !c.NormalGravity()) { p.Stop(); return; }
+            if (!Settings.On || !AircraftSettings.Flight.Value || !c.NormalGravity()) { p.Stop(); return; }
             // Not ours to fly: another mod or the normal game was picked, or somebody holds it.
             if (_flight == null || !_flight.Active || _flight.LostTo != null || v.IsHeld || ModVehiclePipeline.IsOwnerUnknown(v, out _)) { p.Forget(); c.Ground.Forget(); return; }
 

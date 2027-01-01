@@ -10,6 +10,7 @@ using UnityEngine;
 
 // Lets the self-test project read the internal members below.
 [assembly: InternalsVisibleTo("VehicleHandlingSelfTest")]
+[assembly: InternalsVisibleTo("ModesJointTest")]
 
 namespace VehicleHandling
 {
@@ -116,7 +117,7 @@ namespace VehicleHandling
                 var driver = seat.Road.GetDriverPlayerController();
                 if (!driver) return;             // FixedUpdate releases it
                 seat.Driver = driver;
-                if (!Settings.Enabled.Value || seat.Blocked || seat.Refusal != null) return;
+                if (!Settings.On || seat.Blocked || seat.Refusal != null) return;
                 if (Scope.IsTowing(__instance)) return;
                 if (seat.Session == null) seat.Session = new CarSession(__instance, seat.Class);
                 seat.Session.Step(__0, __1, __2);
@@ -158,7 +159,7 @@ namespace VehicleHandling
                         continue;
                     }
                     if (seat.Session == null) continue;
-                    if (!Settings.Enabled.Value || !Net.IsAuthority) Release(seat);
+                    if (!Settings.On || !Net.IsAuthority) Release(seat);
                     else if (Scope.IsTowing(seat.Move))
                     {
                         Release(seat);
@@ -186,7 +187,7 @@ namespace VehicleHandling
         /// <summary>Once per install: the mod is there, and where its settings are.</summary>
         private static void Tip()
         {
-            if (!Settings.Enabled.Value) return;
+            if (!Settings.On) return;
             var seat = Seats.Values.FirstOrDefault(s => s.Refusal == null && s.Driver && s.Driver.IsLocal());
             if (seat == null) return;
             Settings.SettingsTip.Value = false;

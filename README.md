@@ -65,7 +65,7 @@ One page, for all worlds. **Settings for** picks what the rows below it change: 
 
 Install it with [CWAN](https://github.com/Wobbly-CWAN/CWAN), the Wobbly Life mod manager. It brings BepInEx and [ModdingToolkit](https://github.com/Wobbly-CWAN/ModdingToolkit) along.
 
-By hand: install BepInEx (5 on Steam, 6 on Game Pass) and ModdingToolkit 0.6.0 or later, then unzip the release so you get `BepInEx/plugins/VehicleHandling/VehicleHandling.dll`. Game Pass takes the `-IL2CPP` zip.
+By hand: install BepInEx (5 on Steam, 6 on Game Pass) and ModdingToolkit 0.9.0 or later, then unzip the release so you get `BepInEx/plugins/VehicleHandling/VehicleHandling.dll`. Game Pass takes the `-IL2CPP` zip.
 
 ## Online
 
@@ -82,6 +82,7 @@ Tested online with two PCs on Steam. Not tried yet with a PC Game Pass player or
 ## Limits
 
 - For game 1.2, on Steam and PC Game Pass.
+- While a script's game mode runs, cars and planes handle as in the normal game. The camera and aircraft steering carry on.
 - On PC Game Pass it has been tested with one player. Playing online there hasn't been tried.
 - Planes still explode when they hit something hard. Those rules are the game's.
 - A motorcycle can still spin on very steep slopes or after a bad landing.
