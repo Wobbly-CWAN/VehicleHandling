@@ -1,9 +1,8 @@
 # Changelog
 
-## 1.2.0 (unreleased)
+## 1.2.0
 
 - While a script's game mode is running, cars and planes handle as in the normal game, so a race is the same on every host. Your camera and aircraft steering stay as you set them. Afterwards your handling is back by itself.
-- A game mode can leave Vehicle Handling on.
 - Needs ModdingToolkit 0.9.0. CWAN updates it for you.
 
 ## 1.1.1
